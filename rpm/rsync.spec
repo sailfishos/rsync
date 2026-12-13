@@ -1,6 +1,6 @@
 Name:       rsync
 Summary:    A program for synchronizing files over a network
-Version:    3.4.4
+Version:    3.5.2
 Release:    1
 License:    GPLv3+
 URL:        https://github.com/sailfishos/rsync
@@ -18,14 +18,6 @@ BuildRequires:  libattr-devel
 BuildRequires:  python3-base
 %endif
 
-# Patch the tests for all architectures for consistency.
-# Fix running chmod-symlink-race test with kernel 4.4 headers
-Patch1:         0001-t_chmod_secure-probe-kernel-RESOLVE_BENEATH-at-runti.patch
-Patch2:         0002-t_chmod_secure-use-HAVE_OPENAT2-to-check-for-openat2.patch
-Patch3:         0003-android-probe-openat2-usability-behind-a-SIGSYS-hand.patch
-# This test passes in OBS, but breaks in Platform SDK, optionally skip it.
-Patch4:         0004-Skip-itemize-test-in-sb2.patch
-
 %description
 Rsync uses a reliable algorithm to bring remote and host files into
 sync very quickly. Rsync is fast because it just sends the differences
@@ -40,7 +32,9 @@ package.
 
 %build
 %configure \
-  --disable-md2man
+  --disable-md2man \
+  --disable-idn \
+  %{nil}
 %make_build
 
 %check
